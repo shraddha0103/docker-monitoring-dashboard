@@ -1,0 +1,9 @@
+{
+  "containers": [
+    {
+      "name": "monitor-nginx",
+      "display_name": "Nginx Gateway",
+      "enabled": true
+    }
+  ]
+}

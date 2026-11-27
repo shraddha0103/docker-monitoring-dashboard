@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DASHBOARD HEADER -->
+    <header class="header">
+        <div>
+            <h1>Docker Monitoring Dashboard</h1>
+            <p>Centralized container health and log monitoring</p>
+        </div>
+        <span class="status"><span></span> SYSTEM ONLINE</span>
+    </header>
+
+    <main class="monitoring-section">
+
+        <!-- MONITORING HEADING -->
+        <div class="monitoring-heading">
+            <div>
+                <span class="eyebrow">DOCKER INFRASTRUCTURE</span>
+                <h2>Container Monitoring</h2>
+                <p>Monitor container health, statuses and application logs.</p>
+            </div>
+
+            <button id="refreshMonitoring" class="refresh-btn">
+                Refresh Logs
+            </button>
+        </div>
+
+        <!-- CONTAINER STATUS -->
+        <section class="monitoring-card">
+            <h3>Container Status</h3>
+            <div id="containerStatus" class="container-grid">
+                <p>Loading container status...</p>
+            </div>
+        </section>
+
+        <!-- APPLICATION LOGS -->
+        <section class="monitoring-card logs-card">
+
+            <div class="logs-heading">
+                <h3>Application Logs</h3>
+            </div>
+
+            <!-- DYNAMIC SERVICE TABS -->
+            <div class="service-tabs-header">
+                <div class="service-tabs" id="serviceTabs">
+                    <p>Loading monitored containers...</p>
+                </div>
+
+                <button id="addContainerBtn" class="add-container-btn">
+                    + Add Container
+                </button>
+            </div>
+
+            <!-- ADD CONTAINER MODAL -->
+            <div id="addContainerModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Add Docker Container</h3>
+                        <button
+                            type="button"
+                            id="closeContainerModal"
+                            class="close-modal-btn"
+                            aria-label="Close"
+                        >&times;</button>
+                    </div>
+
+                    <form id="addContainerForm">
+                        <label for="dockerContainerName">
+                            Docker Container Name
+                        </label>
+                        <input
+                            type="text"
+                            id="dockerContainerName"
+                            placeholder="Example: monitor-voice-ai"
+                            required
+                        >
+
+                        <label for="containerDisplayName">
+                            Display Name
+                        </label>
+                        <input
+                            type="text"
+                            id="containerDisplayName"
+                            placeholder="Example: Voice AI"
+                            maxlength="60"
+                            required
+                        >
+
+                        <p id="containerFormMessage" class="form-message"></p>
+
+                        <div class="modal-actions">
+                            <button type="button" id="cancelContainerBtn">
+                                Cancel
+                            </button>
+                            <button type="submit" id="submitContainerBtn">
+                                Add Container
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- LOG CATEGORY FILTERS -->
+            <div class="log-category-tabs" id="logCategoryTabs">
+                <button
+                    class="log-category-tab active"
+                    data-category="success"
+                >
+                    Successful
+                </button>
+
+                <button
+                    class="log-category-tab"
+                    data-category="errors"
+                >
+                    Errors
+                </button>
+            </div>
+
+            <!-- LOG OUTPUT -->
+            <div id="logOutput" class="log-output">
+                Loading application logs...
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>DOCKER MONITORING SYSTEM</span>
+        <span>Centralized Container Observability</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

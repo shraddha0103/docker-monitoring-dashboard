@@ -1,0 +1,49 @@
+
+services:
+  # Public entry point
+  nginx:
+    image: nginx:alpine
+    container_name: monitor-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - website
+      - monitoring-api
+    restart: unless-stopped
+
+  # Monitoring dashboard frontend
+  website:
+    build: ./website
+    container_name: monitor-website
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  # Monitoring API
+  monitoring-api:
+    build: ./monitoring-api
+    container_name: monitor-monitoring-api
+    expose:
+      - "8002"
+    volumes:
+      - ./monitoring-api/containers.json:/app/containers.json
+    environment:
+      DOCKER_HOST: tcp://docker-proxy:2375
+    depends_on:
+      - docker-proxy
+    restart: unless-stopped
+
+  # Restricted Docker socket proxy
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:latest
+    container_name: monitor-docker-proxy
+    environment:
+      CONTAINERS: 1
+      INFO: 1
+      PING: 1
+      VERSION: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
